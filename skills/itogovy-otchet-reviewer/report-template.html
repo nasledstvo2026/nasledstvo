@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отчет о ревью «Итогового отчета»</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1a2233; --muted: #5c6b82;
+    --ok: #1e9e63; --gap: #d33b3b; --warn: #e0a000; --line: #e3e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { background: #14223c; color: #fff; border-radius: 14px; padding: 28px 28px 22px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header .meta { color: #b9c6dd; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .summary { display: flex; align-items: center; gap: 22px; }
+  .gauge { --p: 0; width: 140px; height: 140px; border-radius: 50%;
+    background: conic-gradient(var(--ok) calc(var(--p)*1%), #e9edf3 0);
+    display: flex; align-items: center; justify-content: center; flex: none; }
+  .gauge .inner { width: 104px; height: 104px; border-radius: 50%; background: var(--card);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.ok { background: #e3f6ec; color: var(--ok); }
+  .badge.gap { background: #fdeaea; color: var(--gap); }
+  .badge.warn { background: #fdf3d8; color: #9a6a00; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { background: #eef2f8; font-weight: 600; }
+  .bar { height: 8px; background: #e9edf3; border-radius: 6px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--ok); }
+  .bar.gap > span { background: var(--gap); }
+  .bar.warn > span { background: var(--warn); }
+  .gap-item { border-left: 3px solid var(--gap); background: #fff7f7; padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+  .gap-item h4 { margin: 0 0 4px; font-size: 14px; }
+  .gap-item .why { color: var(--gap); font-size: 13px; margin: 2px 0; }
+  .gap-item .rec { font-size: 13px; margin: 2px 0; }
+  .tag { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  h2 { font-size: 17px; margin: 28px 0 12px; }
+  .empty { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Отчет о ревью «Итогового отчета»</h1>
+    <div class="meta">
+      Курс: Архитектура СТО · Дата ревью: {{review_date}} · Ревизор: {{reviewer}}
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card summary">
+      <div class="gauge" style="--p: {{overall_pct}}">
+        <div class="inner">{{overall_pct}}%</div>
+      </div>
+      <div>
+        <div class="tag">Итоговая готовность</div>
+        <div style="font-size:15px; margin:6px 0">{{overall_verdict}}</div>
+        <span class="badge {{overall_badge}}">{{overall_status}}</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tag">Сводка по критериям</div>
+      <table style="margin-top:8px">
+        <tr><th>Критерий</th><th>Готовность</th><th>Гэпов</th></tr>
+        {{criteria_rows}}
+      </table>
+    </div>
+  </div>
+
+  <h2>Детализация по критериям</h2>
+  {{criteria_details}}
+
+  <h2>Ключевые рекомендации</h2>
+  <div class="card">
+    <ol>
+      {{top_recommendations}}
+    </ol>
+  </div>
+
+  <p class="empty" style="margin-top:32px">
+    Отчет сформирован автоматически агентом-ревизором. Оценка — строго по фактическому содержанию
+    «Итогового отчета» против чек-листов курса, шаблона и вопросов.
+  </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ревью v2 — итоговый проект «Каршеринг»</title><style>
+:root{--ink:#1a2233;--mut:#5c6b82;--ok:#1e9e63;--fix:#2563eb;--word:#7c3aed;--learn:#b7791f;--cav:#d33b3b;--part:#e0a000;--line:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:#14223c;color:#fff;border-radius:14px;padding:26px 28px;display:flex;gap:24px;align-items:center;border:3px solid var(--part)}
+.hero .big{font-size:56px;font-weight:800;line-height:1}
+.hero .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c6dd}
+.hero .verdict{font-size:17px;font-weight:700;margin:8px 0 10px}
+.hero .just{font-size:13px;color:#cfd9ea;max-width:640px}
+.scale{height:8px;background:#33405e;border-radius:6px;overflow:hidden;margin-top:10px;position:relative}
+.scale span{display:block;height:100%;background:#f0b429}
+.scale .tick{display:flex;justify-content:space-between;font-size:11px;color:#8fa0bd;margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;background:#eef2f8}
+.card>summary::-webkit-details-marker{display:none}
+.card .arw{transition:transform .15s;color:#7a8ba8}
+.card[open]>summary .arw{transform:rotate(90deg)}
+.cnt{font-weight:600;font-size:13px;color:var(--mut)}
+.cnt.red{color:var(--cav)}
+.card .body{padding:14px 18px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+th{background:#f0f3f9;white-space:nowrap;font-size:13.5px;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{width:34px;color:var(--mut)}
+table.main-q{border:2px solid var(--part);border-radius:8px}
+.tag{display:inline-block;border-radius:5px;font-size:12.5px;padding:2px 8px;white-space:nowrap;font-weight:600}
+.t-ok{background:#e3f6ec;color:var(--ok)}.t-part{background:#fdf3d8;color:#9a6a00}.t-fix{background:#e3ecfd;color:var(--fix)}
+.t-word{background:#f1e8fd;color:var(--word)}.t-learn{background:#fbf0dc;color:var(--learn)}.t-caveat{background:#fdeaea;color:var(--cav)}
+.fmt{display:inline-block;background:#eef1f6;color:#3d4b66;border-radius:4px;font-size:11px;padding:1px 6px;font-weight:700}
+.item{border-left:4px solid var(--cav);background:#fff7f7;padding:10px 14px;border-radius:8px;margin:10px 0}
+.item.part{border-color:var(--part);background:#fffbee}
+.item.ok{border-color:var(--ok);background:#f2fbf6}
+.item .h{font-weight:700;margin:0 0 4px}
+.item .num{color:var(--mut);font-weight:700;margin-right:8px}
+.item .body{margin:0 0 4px;font-size:13.5px;padding:0}
+.item .fix{margin:0;font-size:13.5px}
+.rec{color:var(--cav);font-weight:600}
+small{color:var(--mut)}
+h2.sec{font-size:15px;margin:22px 0 6px}
+.foot{color:var(--mut);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+p{font-size:14px}
+
+@media (max-width: 680px){
+  body{font-size:16px}
+  .wrap{padding:10px 8px 48px}
+  .hero{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px;border-width:2px}
+  .hero .lbl,.hero .big,.hero .verdict{text-align:center}
+  .hero .big{font-size:42px;line-height:1.05}
+  .hero .just{font-size:13.5px;text-align:left}
+  .scale{margin-top:12px}
+  .card>summary{font-size:15px;padding:13px 12px;line-height:1.4;gap:8px;flex-wrap:wrap}
+  .card .body{padding:10px 10px}
+  h2.sec{font-size:14px;margin:18px 0 4px}
+  p{font-size:14px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;border:1px solid var(--line)}
+  table{min-width:540px;font-size:12.5px}
+  th{font-size:12.5px}
+  td{padding:7px 8px}
+  .tag{font-size:12px;padding:2px 7px}
+  .item{padding:9px 11px}
+  .item .body,.item .fix{font-size:13.5px}
+  .foot{font-size:11px}
+}
+</style></head><body><div class="wrap">
+<div class="hero">
+  <div><div class="lbl">Готовность к защите</div><div class="big">84,5 %</div></div>
+  <div style="flex:1">
+    <div class="verdict">Готов с риском — закрыть четыре правки</div>
+    <div class="just">Форма документа целая: все разделы 0–8, 6 ADR, риски и техдолг, приложения А и Б заполнены. Содержание сильнее ожидаемого: цена девяток посчитана (99,9 % = +4 млн ₽/год, 99,99 % = +12 млн и не окупается), TCO 550–720 млн за 3 года, остаточные риски ИБ перенесены в 8.1 с владельцами, базовая линия метрик пересчитывается от факта. Судьбу сдачи решают четыре вещи: не удалён шаблонный текст (правка 1), заглушка «[Ссылка]» на презентацию (правка 2), дата «Q4 2026» вместо конкретной (правка 3), в сравнении вариантов 3.1 нет КЧ-3 (правка 4).</div>
+    <div class="scale"><span style="width:84.5%"></span></div>
+    <div class="tick"><span>0</span><span>60 — минимум</span><span>100</span></div>
+  </div>
+</div>
+
+<details class="card">
+<summary><span class="arw">▶</span>Summary — суть проекта «Каршеринг» <span class="cnt">паспорт решения</span></summary>
+<div class="body">
+<p>Сервис поминутной аренды авто: клиент находит машину на карте, бронирует, открывает смартфоном и платит — без офиса и сотрудников. MVP — 1 город и 150 авто, цель — 10 городов и 2000 авто за 18–24 мес. Дополнительное требование кейса: <b>до выбора авто клиент видит его чистоту и уровень топлива</b> (СЦ-2).</p>
+<div class="table-wrap"><table>
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Масштаб</td><td>MVP: 1 город / 150 авто → цель: 10 городов / 2000 авто (рост парка ×13)</td></tr>
+<tr><td>Нагрузка</td><td>бизнес-API ≈ 8 RPS (пик 25, проектно 100); телеметрия 2000 сообщ./с (проектно 5000)</td></tr>
+<tr><td>Надёжность</td><td>ядро 99,95 % · операции поездки 99,9 % · резервирование 99,8 % · RPO = 0</td></tr>
+<tr><td>Цена надёжности</td><td>≈ 36 млн ₽/год (≈ 13 % TCO); следующая девятка (99,99 %) = +12 млн ₽/год и не окупается</td></tr>
+<tr><td>Стоимость (TCO)</td><td>125 → 200 → 270 млн ₽/год; ≈ 600 млн за 3 года (резерв 20 %), ≈ 80 % — люди</td></tr>
+<tr><td>Команды</td><td>3 потоковые + платформа: «Поездка», «Клиент и платежи», «Парк и телематика» · ~20 → 35 FTE</td></tr>
+<tr><td>Критичные сценарии</td><td>СЦ-2 поиск · СЦ-3 резервирование · СЦ-4 открытие · СЦ-5 завершение · СЦ-6 мониторинг парка</td></tr>
+</table></div>
+<h2 class="sec">Архитектурный стиль</h2>
+<p><b>Модульный монолит</b> — транзакционное ядро (бронь, поездка, тарификация, платежи, допуск, обслуживание, инциденты; одна транзакция «бронь — холд — поездка») + 4 компонента с иным профилем требований: <b>телематика</b> (edge, Go, нагрузка ×100), <b>витрина поиска</b> (Redis GEO, p95 ≤ 500 мс), <b>ML предиктивного ТО</b> (Python, пакетные расчёты), <b>AI-агент поддержки</b> (без финансовых полномочий).</p>
+<h2 class="sec">Ключевые решения (6 ADR)</h2>
+<div class="table-wrap"><table>
+<tr><th>ADR</th><th>Решение</th></tr>
+<tr><td>ADR-1</td><td>Модульное ядро; отдельно — только компоненты с иным профилем требований; вынос по измеримым триггерам</td></tr>
+<tr><td>ADR-2</td><td>Старт поездки: синхронный холд при резервировании + подтверждаемая команда авто (сага с компенсациями)</td></tr>
+<tr><td>ADR-3</td><td>Ядро 99,95 % в 3 AZ (RPO = 0), поездки 99,9 %, аварийный режим через edge</td></tr>
+<tr><td>ADR-4</td><td>Телеметрия: ClickHouse 90 дней → S3 3 года; окна инцидентов — неизменяемые (WORM)</td></tr>
+<tr><td>ADR-5</td><td>AI-агент без финансовых полномочий, человек в контуре</td></tr>
+<tr><td>ADR-6</td><td>Переход 5 этапами (Э1–Э5) по сигналам, каждый с отдельной ценностью и критерием остановки</td></tr>
+</table></div>
+<h2 class="sec">Жёсткие ограничения</h2>
+<p><b>Гибрид</b> (телеметрия — в edge у источника, бизнес-логика — в облаке РФ) · <b>152-ФЗ</b> (ПДн и геоданные только в РФ, минимизация) · <b>страховые</b> (телематика и фото — 3 года, допущение).</p>
+<h2 class="sec">Бизнес-цели</h2>
+<p>БЦ-1 юнит-экономика (≥ 5 тыс. поездок/мес на 150 авто) · БЦ-2 масштаб без переписывания (город ≤ 6 нед) · БЦ-3 самообслуживание (≥ 97 % без поддержки) · БЦ-4 простой ≤ 5 % парка · БЦ-5 собираемость (задолженность ≤ 1 % выручки).</p>
+</div>
+</details>
+<details class="card">
+<summary><span class="arw">▶</span>Соответствие шаблону <span class="cnt">24 из 28 требований</span></summary>
+<div class="body">
+<p>Документ свёрстан по шаблону v6.0, нумерация разделов корректна (надёжность=5, безопасность=6, ADR=7, риски=8). Все обязательные разделы и подразделы на месте, но остался не удалённый шаблонный текст и две незаполненные карточки 0.1.</p>
+<div class="table-wrap"><table>
+<tr><th class="n">№</th><th>Требование</th><th>Состояние</th></tr>
+<tr><td class="n">1</td><td>Структура и заголовки 1–2 уровня не изменены</td><td><span class="tag t-ok">выполнено</span></td></tr>
+<tr><td class="n">2</td><td>Синие подсказки и шаблонные инструкции удалены</td><td><span class="tag t-fix">правка 1</span> — «Оглавление», «Как работать с шаблоном», «Карта заполнения», «Сроки» не удалены</td></tr>
+<tr><td class="n">3</td><td>Всё сверх кейса помечено как допущение</td><td><span class="tag t-ok">выполнено</span> — допущения помечены по всему документу (цена часа простоя, 3 года, FTE 5 млн)</td></tr>
+<tr><td class="n">4</td><td>Таблицы и схемы предпочтительнее сплошного текста</td><td><span class="tag t-ok">выполнено</span> — таблицы во всех разделах</td></tr>
+<tr><td class="n">5</td><td>Один кейс + одно доп. требование в карточке 0.1</td><td><span class="tag t-ok">выполнено</span> — Кейс 3 «Каршеринг», чистота и топливо до выбора</td></tr>
+<tr><td class="n">6</td><td>0.1: команда, дата, кейс, требование, ссылка на презентацию</td><td><span class="tag t-fix">правка 2</span> <span class="tag t-fix">правка 3</span> — презентация «[Ссылка]», дата «Q4 2026»</td></tr>
+<tr><td class="n">7</td><td>0.2: резюме из 7 блоков, читается отдельно</td><td><span class="tag t-ok">выполнено</span> — суть, решения, цена, надёжность, риски, метрики, запрос</td></tr>
+<tr><td class="n">8</td><td>1.1: цели с метрикой, значением и горизонтом</td><td><span class="tag t-ok">выполнено</span> — 5 БЦ с числами</td></tr>
+<tr><td class="n">9</td><td>1.2: 5–7 сценариев с критичностью</td><td><span class="tag t-ok">выполнено</span> — 7 сценариев, не все критичные</td></tr>
+<tr><td class="n">10</td><td>1.3: стейкхолдеры с конфликтами</td><td><span class="tag t-ok">выполнено</span></td></tr>
+<tr><td class="n">11</td><td>1.4: ограничения жёсткое/обсуждаемое</td><td><span class="tag t-ok">выполнено</span> — 7 ограничений</td></tr>
+<tr><td class="n">12</td><td>2.1: поддомены core/supporting/generic</td><td><span class="tag t-ok">выполнено</span> — 2 core, 3 supporting, 1 generic</td></tr>
+<tr><td class="n">13</td><td>2.2: контексты, владельцы, ACL</td><td><span class="tag t-word">в Word</span> — таблица терминов есть, схема контекстов и ACL — изображение</td></tr>
+<tr><td class="n">14</td><td>2.3: таблица партнёров + C4 Context</td><td><span class="tag t-word">в Word</span> — таблица есть, C4 Context — изображение</td></tr>
+<tr><td class="n">15</td><td>3.1: цели по качеству + сравнение ≥3 вариантов</td><td><span class="tag t-fix">правка 4</span> — 3 варианта есть, но сравнение только по КЧ-1,2,4,6</td></tr>
+<tr><td class="n">16</td><td>3.2: декомпозиция + команда-владелец</td><td><span class="tag t-ok">выполнено</span></td></tr>
+<tr><td class="n">17</td><td>3.3: AI-компонент (данные, отказ, человек в контуре, метрика)</td><td><span class="tag t-ok">выполнено</span> — ML + агент</td></tr>
+<tr><td class="n">18</td><td>3.4: нагрузка + TCO 3 года</td><td><span class="tag t-ok">выполнено</span> — 125→200→270 млн, 550–720 за 3 года</td></tr>
+<tr><td class="n">19</td><td>4: 6–8 связей с «что при отказе»</td><td><span class="tag t-ok">выполнено</span> — 11 связей</td></tr>
+<tr><td class="n">20</td><td>5.1: каждая цель → SLO или иной критерий</td><td><span class="tag t-ok">выполнено</span> — все 6 КЧ</td></tr>
+<tr><td class="n">21</td><td>5.2: доступность + RTO/RPO + цена</td><td><span class="tag t-ok">выполнено</span> — цена надёжности ≈ 36 млн/год</td></tr>
+<tr><td class="n">22</td><td>5.3: деградация (что отключаем/сохраняем, кто инициирует)</td><td><span class="tag t-ok">выполнено</span> — автоматика по порогам, дежурный по регламенту</td></tr>
+<tr><td class="n">23</td><td>5.4: наблюдаемость с порогами реакции</td><td><span class="tag t-ok">выполнено</span></td></tr>
+<tr><td class="n">24</td><td>5.5: развёртывание + откат + изменения вне pipeline</td><td><span class="tag t-ok">выполнено</span></td></tr>
+<tr><td class="n">25</td><td>6: безопасность (данные, угрозы, контроль доступа)</td><td><span class="tag t-ok">выполнено</span> — OWASP, остаточные риски</td></tr>
+<tr><td class="n">26</td><td>7: ADR минимум 4, пять полей</td><td><span class="tag t-ok">выполнено</span> — 6 ADR</td></tr>
+<tr><td class="n">27</td><td>8.1: риски с вероятностью, владельцем, триггером</td><td><span class="tag t-ok">выполнено</span> — 7 рисков</td></tr>
+<tr><td class="n">28</td><td>8.2: только осознанный техдолг</td><td><span class="tag t-ok">выполнено</span> — 7 позиций с условием погашения</td></tr>
+</table></div>
+<div class="item"><p class="h"><span class="num">Ш-1</span>Шаблонный текст не удалён</p><p class="body">Перед разделом «0. Информационная карточка» остались «Оглавление», «Как работать с шаблоном», «Инструкция по выполнению итогового проекта», «Карта заполнения», «Сроки, консультации и защита» — это текст шаблона, а не заполненный документ. Эксперт читает это как «документ не доведён» (дефект №1 из карты формата).</p><p class="fix"><span class="rec">Правка 1</span> — удалить всё до раздела 0; там же устаревший формат «10+10».</p></div>
+<div class="item"><p class="h"><span class="num">Ш-2</span>Заглушка «[Ссылка]» в 0.1</p><p class="body">Поле «Презентация защиты» содержит заглушку, хотя презентация существует (Каршеринг_защита_Группа_6.pptx, 20 слайдов).</p><p class="fix"><span class="rec">Правка 2</span> — подставить действующую ссылку.</p></div>
+<div class="item"><p class="h"><span class="num">Ш-3</span>Дата «Q4 2026» вместо конкретной</p><p class="body">В карточке 0.1 дата версии указана кварталом.</p><p class="fix"><span class="rec">Правка 3</span> — поставить дату версии (финал 13.12.2026).</p></div>
+<p><b>Итог слоя 1: 24 из 28.</b> Содержание раздела соответствует шаблону; три дефекта — форма и карточка.</p>
+</div>
+</details>
+<details class="card">
+<summary><span class="arw">▶</span>Соответствие теории курса <span class="cnt">12 из 12 тем · 1 расхождение в форме</span></summary>
+<div class="body">
+<p>Проверено по модулям 1–6 (модули 7–8 исключены владельцем). Документ оперирует понятиями курса корректно и с точными ссылками на блоки.</p>
+<div class="table-wrap"><table>
+<tr><th>Тема (модуль)</th><th>Где в документе</th><th>Состояние</th></tr>
+<tr><td>ADR и анализ компромиссов (М1)</td><td>Раздел 7 — 6 ADR с альтернативами, последствиями, условием пересмотра</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Техдолг и реестр (М1)</td><td>8.2 — 7 позиций «почему/условие/ADR»</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Экономика решения, TCO, цена девяток (М1, М6)</td><td>3.4, 5.2, ADR-3 — 99,5→99,9 окупается за 2–5 мес, 99,9→99,99 нет</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>DDD, поддомены (М2)</td><td>2.1 — core/supporting/generic, «сильные люди в core»</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Ограниченные контексты, единый язык, ACL (М2)</td><td>2.2 — «поездка» и «клиент» по контекстам, ACL на 5 границах</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Закон Конвея, Team Topologies, DORA (М2)</td><td>3.2 — Inverse Conway, 3 потоковые + платформа, DORA в метриках</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Стили: модульный монолит vs микросервисы (М3)</td><td>ADR-1 — правило выделения компонента по профилю требований</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Интеграции, идемпотентность, предохранитель (М4)</td><td>Раздел 4, ADR-2 — command_id, ключ идемпотентности, CB</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Трансформация, саги, критерии остановки (М5)</td><td>ADR-6 — 5 этапов, CDC, обратная репликация, пороги</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>NFR → SLO, бюджет ошибок (М6)</td><td>5.1, 5.4 — 6 КЧ → SLO, burn rate, политика бюджета</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Доступность цепочки, RTO/RPO (М6)</td><td>5.2 — произведение SLA, расчёт 99,93 %, RTO/RPO</td><td><span class="tag t-ok">закрыто</span></td></tr>
+<tr><td>Наблюдаемость, развёртывание, откат (М6)</td><td>5.4, 5.5 — canary, expand/contract, изменения вне pipeline</td><td><span class="tag t-ok">закрыто</span></td></tr>
+</table></div>
+<div class="item part"><p class="h"><span class="num">Т-1</span>КЧ-3 не участвует в сравнении вариантов</p><p class="body">В 3.1 шесть целей по качеству (КЧ-1…КЧ-6), но таблица сравнения А/Б/В построена только по КЧ-1, КЧ-2, КЧ-4, КЧ-6. КЧ-3 (способность к восстановлению, RPO/RTO) как критерий не показан; КЧ-5 частично закрыт строкой «скорость вывода изменений». Это расхождение теории («цели по качеству — критерии сравнения», блок 3.1) и шаблона.</p><p class="fix"><span class="rec">Правка 4</span> — добавить строку сравнения по КЧ-3.</p></div>
+<p><b>Итог слоя 2: 12 из 12 тем закрыто.</b> Единственное замечание — неполнота таблицы сравнения, оформлено как правка 4.</p>
+</div>
+</details>
+<details class="card">
+<summary><span class="arw">▶</span>Вопросы экспертов <span class="cnt">5 вопросов · 4 в тексте · 1 с оговоркой</span></summary>
+<div class="body">
+<div class="table-wrap"><table class="main-q">
+<tr><th>№</th><th style="width:28%">Вопрос</th><th>Что должно быть в ответе</th><th>Где</th><th>Статус</th></tr>
+<tr><td class="n">1.1</td><td>Какие альтернативы рассматривали и почему отказались?</td><td>Четыре варианта: монолит в облаке (отвергнут — нарушает гибрид, не изолирует телеметрию ×100), модульное ядро + компоненты (принято), микросервисы (отвергнуты — +2–3 команды, +50 млн ₽/год), white-label (отвергнут — основной поддомен у вендора).</td><td>3.1, ADR-1</td><td><span class="tag t-ok">в тексте</span></td></tr>
+<tr><td class="n">1.2</td><td>Сколько стоит доступность и кто платит?</td><td>Ядро 99,95 %, поездки 99,9 % (цепочка ≈99,93 %), резервирование 99,8 % (ограничено SLA банка). Цена надёжности ≈ 36 млн ₽/год ≈ 13 % TCO. 99,99 % = +12 млн ₽/год и не окупается.</td><td>5.2, ADR-3, 3.4</td><td><span class="tag t-caveat">с оговоркой</span> — число есть, единоличный владелец бюджета не назван строкой</td></tr>
+<tr><td class="n">1.3</td><td>Что будет, если упадёт самая нагруженная интеграция?</td><td>Телеметрия 2000 сообщ./с развязана событиями: буфер устройства 24 ч, Kafka 72 ч, SMS-канал для команд. Отказ = задержка данных и витрины, а не отказ поездки — деньги и движение не встают.</td><td>4, 5.3, 8.1</td><td><span class="tag t-ok">в тексте</span></td></tr>
+<tr><td class="n">1.4</td><td>Как поймёте, что переход пора остановить?</td><td>9 метрик с порогами: успешность &lt;99,9 % за 7 дней, p95 &gt;5 с, ошибки холда &gt;1 % за 15 мин, любое расхождение сверки, &gt;2 инцидента P1/P2 в месяц, lead time &gt;7 дней. Плюс: парк &lt;500 авто → Э3/Э4 откладываем.</td><td>ADR-6, 0.2</td><td><span class="tag t-ok">в тексте</span></td></tr>
+<tr><td class="n">1.5</td><td>Какой остаточный риск безопасности принимаете и кто владелец?</td><td>Компрометация телематики/прошивки → владелец «Руководитель ИБ продукта»; ошибка AI-агента/prompt injection → «Владелец продукта „Поддержка“»; недостоверная чистота → «Руководитель операционного центра». Самый тяжёлый риск (открытие авто) не принимаем — ключ подписи только в edge.</td><td>6.2 → 8.1</td><td><span class="tag t-ok">в тексте</span></td></tr>
+</table></div>
+<p><b>Итог слоя 3: 4 из 5 закрыто.</b> У вопроса 1.2 есть число и расчёт, но «кто оплачивает» не сведено в одну строку с владельцем — проговорить на защите.</p>
+</div>
+</details><details class="card"><summary><span class="arw">▶</span>Вопросы для самопроверки <span class="cnt">40 вопросов · 36 в тексте · 2 в Word · 1 правкой · 1 наизусть</span></summary><div class="body"><p>Сорок вопросов по семи блокам. Готовность оценена независимо по фактическому тексту документа.</p><h2 class="sec">А. Кейс и требования (1–6)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>Масштабы MVP и цели</td><td>1.1, 0.2 — 150 авто/1 город → 2000/10 городов</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>Доп. требование и сценарий</td><td>0.1, СЦ-2 — чистота и топливо до выбора</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>Откуда топливо и чистота</td><td>4, 2.3 — телеметрия 60 с, мойщик+оценка</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Сценарии СЦ-1…7 и критичность</td><td>5 из 7 критичны — приоритет СЦ-4 «первый» не назван явно</td><td><span class="tag t-learn">наизусть</span></td></tr><tr><td class="n">5</td><td>Пять бизнес-целей и метрики</td><td>1.1 — БЦ-1…5 с числами</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">6</td><td>Ограничения жёсткие/обсуждаемые</td><td>1.4 — 152-ФЗ, гибрид, сроки — жёсткие</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">Б. Предметная область (7–12)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">7</td><td>Поддомены core и почему</td><td>2.1 — витрина + бронь/поездка/тарификация</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">8</td><td>Почему платежи и KYC типовые</td><td>2.1 — берём готовое, оркестрация</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">9</td><td>Где ACL и зачем</td><td>2.2 — текст есть, подписи ACL на схеме (изображение)</td><td><span class="tag t-word">в Word</span></td></tr><tr><td class="n">10</td><td>«Поездка» в контекстах и хранение</td><td>2.2 — 4 модели, 4 срока</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">11</td><td>Почему нет общего «Клиента»</td><td>2.2 — минимизация ПДн, 4 модели</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">12</td><td>Как читать стрелки схемы 2.2</td><td>схема 2.2 — изображение, открыть в Word</td><td><span class="tag t-word">в Word</span></td></tr></table></div><h2 class="sec">В. Стиль и компоненты (13–19)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">13</td><td>Какие варианты сравнивали</td><td>3.1 — 3 варианта, но без КЧ-3 и КЧ-5 в таблице</td><td><span class="tag t-fix">правка 4</span></td></tr><tr><td class="n">14</td><td>Правило выделения компонента</td><td>ADR-1 — по профилю требований</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">15</td><td>Четыре вынесенных компонента</td><td>3.2 — телематика, витрина, ML, агент</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">16</td><td>Цифры нагрузки</td><td>3.4 — ядро ≈11 RPS пик, API 25, телеметрия 2000</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">17</td><td>Стоимость решения</td><td>3.4 — 125→200→270 млн, 78–90 % люди</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">18</td><td>Триггеры выноса модуля</td><td>ADR-1 — 4 измеримых триггера</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">19</td><td>Команды и архитектура</td><td>3.2 — Inverse Conway, 3 потоковые</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">Г. Интеграции (20–24)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">20</td><td>Почему холд синхронный, команда асинхронная</td><td>4, ADR-2</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">21</td><td>Идемпотентность и защита денег</td><td>4 — command_id, ключ поездки+номер</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">22</td><td>Что видит клиент при отказе банка</td><td>4 — fail-closed, доверенные</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">23</td><td>Почему не списываем поминутно</td><td>ADR-2 — списываем редко</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">24</td><td>Если машина не открылась</td><td>ADR-2 — UNCONFIRMED, сверка дверей</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">Д. Надёжность (25–30)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">25</td><td>Почему поездки 99,9 %, ядро 99,95 %</td><td>5.2 — цепочка 99,93 %</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">26</td><td>Почему резервирование 99,8 %</td><td>5.2 — SLA банка 99,9 %</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">27</td><td>RTO и RPO</td><td>5.2 — таблица</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">28</td><td>Как достигаете RPO=0</td><td>ADR-3 — синхронная реплика, риск порчи есть в 8.1</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">29</td><td>Что отключаем при деградации, кто решает</td><td>5.3 — автоматика + дежурный</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">30</td><td>Выкатка и откат</td><td>5.5 — canary, expand/contract</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">Е. Безопасность и AI (31–35)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">31</td><td>Главная угроза и защита</td><td>6.2 — несанкционированное открытие, слои</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">32</td><td>Почему взлом ядра не открывает авто</td><td>6.3 — ключ только в edge</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">33</td><td>Защита треков по 152-ФЗ</td><td>6.1 — псевдонимизация, РФ</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">34</td><td>Что делает ML и при отказе</td><td>3.3, 5.3 — регламентные правила</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">35</td><td>Чего не может AI-агент</td><td>ADR-5 — без денежных решений</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">Ж. ADR, риски, переход (36–40)</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:230px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">36</td><td>Перечислите ADR, какие обязательны</td><td>7.2 — 6 ADR, 3 обязательных</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">37</td><td>Риск vs техдолг</td><td>8 — 7 рисков с владельцами, 7 долгов</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">38</td><td>Как выносите модуль и откатываетесь</td><td>ADR-1, ADR-6 — CDC, обратная реплика</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">39</td><td>Этапы перехода и ценность</td><td>ADR-6 — Э1…Э5 с ценностью</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">40</td><td>Когда остановите переход</td><td>ADR-6 — 9 метрик, базовая линия от факта</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><p><b>Итог слоя 4: 40 вопросов.</b> 36 имеют готовый ответ в тексте; 2 (№9, №12) — на схемах, не видны в выгрузке (открыть в Word); №4 — проговорить приоритет критичных сценариев; №13 закрывается правкой 4.</p></div></details><details class="card"><summary><span class="arw">▶</span>Вопросы из практических занятий <span class="cnt">6 занятий · 25 вопросов · 21 в тексте · 4 наизусть</span></summary><div class="body"><p>Методика практик (пересчитывать цифру, переводить техническое в бизнесовое, требовать путь отступления) применена последовательно.</p><h2 class="sec">П-1. Ревью ADR с ловушками</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>12-пунктный чек-лист ADR</td><td>раздел 7 — все поля, альтернативы, последствия</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>Пересчёт нагрузки (×7, пик ×8)</td><td>3.4 — телеметрия 2000/с, расчёт пересчитан</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>«at-least-once» ≠ нет дублей</td><td>ADR-2 — ключ идемпотентности, command_id</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Вопросы, вскрывающие компромисс</td><td>перенос на свой ADR — проговорить</td><td><span class="tag t-learn">наизусть</span></td></tr></table></div><h2 class="sec">П-2. Event Storming и Conway-аудит</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>Очистка событий, карта контекстов</td><td>2.2 — «поездка»/«клиент» по контекстам</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>Расхождения терминов → последствия</td><td>2.2 — таблица сроков хранения</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>Conway-аудит, Team Topologies</td><td>3.2 — Inverse Conway, 3 потоковые</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>План на 2 квартала с DORA</td><td>ADR-6 — этапы, метрики DORA</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><h2 class="sec">П-3. Три сценария — три стиля</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>3–5 измеримых NFR</td><td>3.1 — 6 КЧ с числами</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>≥3 варианта с причиной отказа</td><td>ADR-1 — монолит, микросервисы, white-label</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>mini-ADR (путь отступления, пересмотр)</td><td>ADR-1 — флаг маршрутизации назад</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Перенос: 5 вопросов о своей системе</td><td>проговорить на защите</td><td><span class="tag t-learn">наизусть</span></td></tr></table></div><h2 class="sec">П-4. Разбор интеграционной схемы</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>3 явные проблемы (цепочка, идемпотентность, god-gateway)</td><td>раздел 4 — развязка событий, ключи</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>≥2 скрытые проблемы</td><td>4, ADR-2 — событие до списания, окно партнёра</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>Доступность цепочки (произведение SLA)</td><td>5.2 — 99,93 % расчёт</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Каскад по шагам, исчерпание ресурсов</td><td>5.3 — буфер, предохранители</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">5</td><td>Вынос бизнес-логики из шлюза</td><td>перенос: 3 вопроса о своей системе</td><td><span class="tag t-learn">наизусть</span></td></tr></table></div><h2 class="sec">П-5. Красные флаги плана миграции</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>≥10 флагов, у каждого место+последствие</td><td>ADR-6 — этапы с сигналами и откатом</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>План волнами + точки решения</td><td>ADR-6 — Э1…Э5, пороги остановки</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>Честная экономика (резерв, двойное владение)</td><td>3.4 — резерв 20 %, диапазон 550–720</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Заключение с обоснованием</td><td>перенос на свой план — проговорить</td><td><span class="tag t-learn">наизусть</span></td></tr></table></div><h2 class="sec">П-6. Инцидент и цена девяток</h2><div class="table-wrap"><table><tr><th style="width:30px">№</th><th style="width:280px">Вопрос</th><th>Ответ по документу</th><th style="width:110px">Что делать</th></tr><tr><td class="n">1</td><td>Сигналы раньше клиента</td><td>5.4 — burn rate, синтетика</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">2</td><td>Бюджет ошибок двумя способами</td><td>5.1, 5.4 — 0,1 % за 28 дней</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">3</td><td>Цена девяток</td><td>5.2, ADR-3 — 99,5→99,9 окупается, 99,99 нет</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">4</td><td>Меры + SLO-паспорт</td><td>5.1–5.5 — SLI/SLO, владельцы, RTO/RPO</td><td><span class="tag t-ok">в тексте</span></td></tr></table></div><p><b>Итог слоя 5: 25 вопросов.</b> 21 имеют ответ в тексте; 4 — «перенос на свою систему» (устные, к документу не относятся).</p></div></details>
+<details class="card">
+<summary><span class="arw">▶</span>Что делать — правки по приоритету <span class="cnt red">предложено 4 правки</span></summary>
+<div class="body">
+<p>Формат правки: найти место → заменить на готовый текст. У каждой правки — контроль и указание, что не трогать. Порядок — от формы к содержанию.</p>
+<div class="table-wrap"><table>
+<tr><th class="n">№</th><th>Источник требований</th><th>Формат</th><th>Правка</th><th>Где</th></tr>
+<tr><td class="n">1</td><td>Шаблон, дефект оформления №1</td><td><span class="fmt">ИИ</span></td><td><span class="rec">Удалить шаблонный текст.</span> Перед разделом «0. Информационная карточка» удалить блоки «Оглавление», «Как работать с шаблоном», «Инструкция по выполнению итогового проекта», «Карта заполнения» (таблица «Раздел | Когда заполнять»), «Сроки, консультации и защита». Там же устаревший формат «10 минут доклада и 10 минут вопросов» — официальный «30 + 10», но блок удаляется целиком. <b>Контроль:</b> поиск по «Как работать с шаблоном» и «Карта заполнения» даёт 0 совпадений. <b>Не трогать:</b> разделы с 0 по 8 и приложения А/Б.</td><td>в начало документа</td></tr>
+<tr><td class="n">2</td><td>Шаблон 0.1 — «действующая ссылка»</td><td><span class="fmt">ИИ</span></td><td><span class="rec">Заменить «[Ссылка]» на действующую ссылку.</span> В карточке 0.1 поле «Презентация защиты» — подставить действующую ссылку на файл презентации. <b>Контроль:</b> поиск «[Ссылка]» даёт 0 совпадений.</td><td>0.1</td></tr>
+<tr><td class="n">3</td><td>Шаблон 0.1 — «дата версии»</td><td><span class="fmt">ИИ</span></td><td><span class="rec">Заменить «Q4 2026» на конкретную дату.</span> В карточке 0.1 поле «Дата выполнения» — поставить дату версии документа (финал 13.12.2026).</td><td>0.1</td></tr>
+<tr><td class="n">4</td><td>Теория 3.1 + шаблон «цели по качеству — критерии сравнения»</td><td><span class="fmt">ИИ</span></td><td><span class="rec">Добавить строку сравнения по КЧ-3.</span> В таблице «Сравнение вариантов решения» (3.1) после «Цель по качеству 2: КЧ-2» вставить строку «Цель по качеству: КЧ-3 Способность к восстановлению» и заполнить по трём вариантам: А — «RPO=0 недостижимо без отдельной реплики, отказ зоны останавливает всё»; Б — «синхронная реплика в другой AZ, RPO=0, RTO ≤ 15 мин»; В — «достижимо, но каждое звено саги требует своей реплики — цена выше». КЧ-5 (изменяемость) закрыт строкой «Скорость вывода изменений» — оставить. <b>Контроль:</b> в таблице сравнения есть строка «КЧ-3».</td><td>3.1</td></tr>
+</table></div>
+<p><b>Как правки связаны с блоками.</b> Правки 1–3 снимают формальные дефекты слоя 1 (шаблон) — именно они «читаются как раздел не закончен» и бьют по «Целостности» (10 баллов): шаблонный текст, заглушка ссылки и квартальная дата. Правка 4 закрывает расхождение Т-1 в слое 2 (теория) и вопрос самопроверки №13 — единственный содержательный пробел (КЧ-3 вне сравнения). Остальные 36 вопросов самопроверки, 21 вопрос практик и 4 из 5 вопросов экспертов готовы как есть; вопрос эксперта 1.2 (владелец бюджета надёжности) и вопрос самопроверки №4 (приоритет СЦ-4) достаточно проговорить на защите, правок не требуют. После четырёх правок документ готов к защите без ограничений.</p>
+</div>
+</details><p class="foot">Ревью v2 — итоговый проект «Каршеринг» (Группа 6, Кейс 3), документ docx. Готовность 84,5 %, 4 правки. Сформировано 13.12.2026. Связанные артефакты: COURSE-THEORY-CONSPECT, COURSE-PRACTICE-CONSPECT, PROJECT-TEMPLATE-CONSPECT, EXPERT-TOP5, SELF-CHECK-40, REVIEW-V2-FORMAT.</p></div></body></html>
