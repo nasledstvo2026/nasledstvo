@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ревью презентации v2 — «Каршеринг»</title><style>
+:root{--ink:#1a2233;--mut:#5c6b82;--ok:#1e9e63;--fix:#2563eb;--word:#7c3aed;--learn:#b7791f;--cav:#d33b3b;--part:#e0a000;--line:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:#14223c;color:#fff;border-radius:14px;padding:26px 28px;display:flex;gap:24px;align-items:center;border:3px solid var(--ok)}
+.hero .big{font-size:56px;font-weight:800;line-height:1}
+.hero .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c6dd}
+.hero .verdict{font-size:17px;font-weight:700;margin:8px 0 10px}
+.hero .just{font-size:13px;color:#cfd9ea;max-width:660px}
+.scale{height:8px;background:#33405e;border-radius:6px;overflow:hidden;margin-top:10px}
+.scale span{display:block;height:100%;background:#2fbf71}
+.scale .tick{display:flex;justify-content:space-between;font-size:11px;color:#8fa0bd;margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;background:#eef2f8;flex-wrap:wrap}
+.card>summary::-webkit-details-marker{display:none}
+.card .arw{transition:transform .15s;color:#7a8ba8}
+.card[open]>summary .arw{transform:rotate(90deg)}
+.cnt{font-weight:600;font-size:13px;color:var(--mut)}
+.card .body{padding:14px 18px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+th{background:#f0f3f9;white-space:nowrap;font-size:13.5px;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{width:34px;color:var(--mut)}
+.tag{display:inline-block;border-radius:5px;font-size:12.5px;padding:2px 8px;white-space:nowrap;font-weight:600}
+.t-ok{background:#e3f6ec;color:var(--ok)}.t-part{background:#fdf3d8;color:#9a6a00}.t-learn{background:#fbf0dc;color:var(--learn)}
+.item{border-left:4px solid var(--ok);background:#f2fbf6;padding:10px 14px;border-radius:8px;margin:10px 0}
+.item.part{border-color:var(--part);background:#fffbee}
+.item .h{font-weight:700;margin:0 0 4px}
+.item .num{color:var(--mut);font-weight:700;margin-right:8px}
+.item .body{margin:0;font-size:13.5px}
+h2.sec{font-size:15px;margin:22px 0 6px}
+.foot{color:var(--mut);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+p{font-size:14px}
+.table-wrap{overflow-x:auto}
+@media (max-width:680px){body{font-size:16px}.wrap{padding:10px 8px 48px}
+.hero{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px}
+.hero .lbl,.hero .big,.hero .verdict{text-align:center}.hero .big{font-size:42px}
+.hero .just{font-size:13.5px;text-align:left}
+.card>summary{font-size:15px;padding:13px 12px}.card .body{padding:10px}
+table{min-width:540px;font-size:12.5px}}
+</style></head><body><div class="wrap">
+<div class="hero"><div><div class="lbl">Готовность презентации (v2)</div><div class="big">94,3 %</div></div>
+<div style="flex:1"><div class="verdict">Готова к защите — закрыты все разрывы</div>
+<div class="just">Версия v2 закрыла все три правки прошлого ревью: добавлены резервные слайды Р5 «Безопасность» (угрозы, данные, 152-ФЗ, контроль доступа) и Р6 «Наблюдаемость и деградация» (сигналы раньше клиента, таблица деградации), а заметки докладчика перепривязаны к своим слайдам. Презентация держит всю линию доклада: форма решения, 6 ADR с отклонёнными альтернативами, цена надёжности, 7 рисков с владельцами, 5 этапов перехода с порогами. Остаётся одно «наизусть» — назвать владельца бюджета надёжности.</div>
+<div class="scale"><span style="width:94.3%"></span></div>
+<div class="tick"><span>0</span><span>60 — минимум</span><span>100</span></div></div></div>
+<details class="card" open>
+<summary><span class="arw">▶</span>Summary — проект «Каршеринг» <span class="cnt">всё о проекте</span></summary>
+<div class="body">
+<p><b>Что это.</b> Сервис поминутной аренды авто: клиент находит машину на карте, бронирует, открывает смартфоном и платит — без офиса и сотрудников. MVP — 1 город и 150 авто; цель — 10 городов и 2000 авто за 18–24 мес (парк ×13). Доп. требование кейса: <b>до выбора авто клиент видит чистоту и уровень топлива</b> (топливо не старше 60 с, чистота ≤ 5 мин, поиск p95 ≤ 500 мс).</p>
+<div class="table-wrap"><table>
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Масштаб</td><td>MVP 150 авто/1 город → 2000 авто/10 городов (×13)</td></tr>
+<tr><td>Нагрузка</td><td>бизнес-API ≈ 8 RPS (пик 25, проектно 100); телеметрия 2000 сообщ./с (проектно 5000)</td></tr>
+<tr><td>Надёжность</td><td>поездки 99,9 %, ядро 99,95 %, резервирование 99,8 %, поиск 99,9 %; RTO 15 мин / 2 ч; RPO = 0</td></tr>
+<tr><td>Цена надёжности</td><td>≈ 36 млн ₽/год (13 % TCO); 99,99 % = +12 млн ₽/год и не окупается</td></tr>
+<tr><td>Стоимость (TCO)</td><td>125 → 200 → 270 млн ₽/год; ≈ 600 млн за 3 года; ≈ 80 % — люди</td></tr>
+<tr><td>Команды</td><td>3 потоковые + платформа; ~20 → 35 FTE</td></tr>
+</table></div>
+<h2 class="sec">Бизнес-цели</h2>
+<div class="table-wrap"><table>
+<tr><th>Цель</th><th>Метрика</th></tr>
+<tr><td>БЦ-1 юнит-экономика</td><td>≥ 5 тыс. поездок/мес на 150 авто (→ ≥ 3 на авто к 12 мес)</td></tr>
+<tr><td>БЦ-2 масштаб</td><td>10 городов без переписывания; город ≤ 6 нед (техника ≤ 2)</td></tr>
+<tr><td>БЦ-3 самообслуживание</td><td>≥ 97 % поездок без поддержки; жалобы на чистоту/топливо ≤ 1 %</td></tr>
+<tr><td>БЦ-4 простой парка</td><td>≤ 5 % парка; выезды техников −15 %</td></tr>
+<tr><td>БЦ-5 собираемость</td><td>задолженность ≤ 1 % выручки; 100 % штрафов за ≤ 14 дней</td></tr>
+</table></div>
+<h2 class="sec">Ключевые сценарии</h2>
+<p>СЦ-1 регистрация и допуск · СЦ-2 поиск с чистотой и топливом · СЦ-3 резервирование + холд · <b>СЦ-4 открытие и старт (первый критичный — клиент у машины)</b> · СЦ-5 завершение и списание · СЦ-6 мониторинг парка · СЦ-7 инциденты и повреждения.</p>
+<h2 class="sec">Архитектура</h2>
+<p><b>Модульный монолит</b> — транзакционное ядро (бронь, поездка, тарификация, платежи, допуск, обслуживание, инциденты; одна транзакция «бронь — холд — поездка») + <b>4 компонента с иным профилем</b>: телематика (edge, Go, нагрузка ×100), витрина поиска (Redis GEO, p95 ≤ 500 мс), ML предиктивного ТО (Python), AI-агент поддержки (без финансовых полномочий).</p>
+<h2 class="sec">6 ключевых решений (ADR)</h2>
+<div class="table-wrap"><table>
+<tr><th>ADR</th><th>Решение</th></tr>
+<tr><td>1</td><td>Модульное ядро; отдельно — только компоненты с иным профилем требований</td></tr>
+<tr><td>2</td><td>Сага старта: синхронный холд при брони + подтверждаемая команда авто (SMS-фолбэк)</td></tr>
+<tr><td>3</td><td>Ядро 99,95 % (3 AZ, RPO = 0), поездки 99,9 %; аварийный режим через edge</td></tr>
+<tr><td>4</td><td>Телеметрия: ClickHouse 90 дней → S3 3 года; окна инцидентов — WORM</td></tr>
+<tr><td>5</td><td>AI-агент без финансовых полномочий, человек в контуре</td></tr>
+<tr><td>6</td><td>Переход 5 этапами (Э1–Э5) по сигналам, с порогами остановки</td></tr>
+</table></div>
+<h2 class="sec">Ограничения</h2>
+<p><b>Гибрид</b> (телеметрия в edge у источника, бизнес-логика в облаке РФ) · <b>152-ФЗ</b> (ПДн и геоданные только в РФ) · <b>страховые</b> (телеметрия и фото — 3 года) · телематика вендора (проприетарный протокол, датчика чистоты нет) · стек Java/Go + Platform V + GigaChat · MVP 3 команды (~20 FTE).</p>
+<h2 class="sec">Безопасность</h2>
+<p>Главная угроза — <b>несанкционированное открытие авто</b>: ключ подписи команд только в edge, взлом ядра не открывает машину. Контроль доступа: клиент (OTP + биометрия), сотрудник (IAM + PAM), авто и партнёры (mTLS). ПДн в РФ, номер карты не обрабатываем (только токен). AI-агент без денежных решений.</p>
+<h2 class="sec">7 рисков (с владельцами)</h2>
+<p>Компрометация телематики · потеря связи с авто · отказ партнёров · отказ региона / порча данных · недостоверная чистота · ошибка AI-агента · сроки хранения данных. У каждого — мера, триггер и единоличный владелец.</p>
+<h2 class="sec">Технический долг (осознанный)</h2>
+<p>Модульный монолит с одной БД ядра (до выноса Платежей) · одна edge-площадка (до 2-го города) · один платёжный провайдер (до 3-го) · чистота по оценкам (без фото) · ТО на правилах вместо ML · ручное переключение региона · ручная передача страховой.</p>
+<h2 class="sec">Переход: 5 этапов</h2>
+<p>Э1 вторая edge-площадка + 24/7 · Э2 второй платёжный провайдер · Э3 вынос Платежей · Э4 вынос Поездки · Э5 ML и чистота по фото. Каждый этап даёт ценность и стартует по сигналу; остановка — по метрикам (успешность &lt; 99,9 % за 7 дней, расхождение сверки, &gt; 2 инцидента, lead time &gt; 7 дней).</p>
+<h2 class="sec">Что нужно от руководства</h2>
+<p>Бюджет 3 команд MVP (~125 млн ₽ год 1) · выбор вендора телематики (SLA ≥ 99,9 %) · площадка edge + доступ к Platform V и GigaChat · согласование сроков хранения со страховыми · второй платёжный провайдер к 3-му городу.</p>
+</div>
+</details><details class="card"><summary><span class="arw">▶</span>Соответствие теории курса <span class="cnt">12 из 12 тем закрыто</span></summary><div class="body"><p>Проверено по модулям 1–6 (модули 7–8 исключены). Все темы раскрыты — ранее частичные (интеграции, наблюдаемость, техдолг) закрыты слайдами Р3/Р6 и слайдом 9.</p><table><tr><th>Тема (модуль)</th><th>Где в презентации</th><th>Состояние</th></tr><tr><td>ADR и анализ компромиссов (М1)</td><td>слайд 6 — 6 ADR с «отклонили и почему» и ценой</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Техдолг и реестр (М1)</td><td>слайд 9 + Р3/Р4 (одна edge-площадка, один провайдер); полный реестр — в docx 8.2</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Экономика, TCO, цена девяток (М1/М6)</td><td>слайды 7 (TCO), 8 (цена девяток)</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>DDD, поддомены (М2)</td><td>Р1 (слайд 13)</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Контексты, единый язык, ACL (М2)</td><td>Р1 — ACL на 5 границах</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Конвей, Team Topologies, DORA (М2)</td><td>Р2 (14), слайд 5 — Inverse Conway, потоковые команды</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Стили, модульный монолит (М3)</td><td>слайд 5 (ядро + 4 компонента), ADR-1 на 6</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Интеграции, идемпотентность, предохранитель (М4)</td><td>Р3 (15) — сага, command_id, ключ идемпотентности; слайд 4 — «если недоступна»</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Трансформация, саги, критерии остановки (М5)</td><td>Р4 (16) — Э1–Э5, пороги</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>NFR → SLO, бюджет ошибок (М6)</td><td>слайд 8 (SLO), Р6 (18) — burn-rate</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Доступность цепочки, RTO/RPO (М6)</td><td>слайд 8 — расчёт 99,93 %, RTO/RPO</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td>Наблюдаемость, развёртывание, откат (М6)</td><td>слайд 9 (canary), Р6 (18) — сигналы и деградация</td><td><span class="tag t-ok">в тексте</span></td></tr></table><div class="item"><p class="h"><span class="num">Т-1</span>Интеграции теперь раскрыты</p><p class="body">Р3 (слайд 15) даёт идемпотентность (ключ, command_id), таймауты и повторы; слайд 4 — «если недоступна» по каждой внешней системе. Разрыв прошлого ревью закрыт.</p></div><div class="item"><p class="h"><span class="num">Т-2</span>Наблюдаемость и деградация закрыты</p><p class="body">Р6 (слайд 18): 4 сигнала «раньше клиента» с адресатом, трассировка по command_id, таблица деградации с «кто включает». Разрыв закрыт.</p></div><p><b>Итог слоя 1: 12 из 12 тем закрыто.</b></p></div></details><details class="card"><summary><span class="arw">▶</span>Вопросы экспертов <span class="cnt">5 вопросов · 4 в тексте · 1 наизусть</span></summary><div class="body"><table><tr><th>№</th><th>Вопрос</th><th>Что на слайде</th><th>Где</th><th>Статус</th></tr><tr><td class="n">1.1</td><td>Какие альтернативы и почему отказались?</td><td>6 ADR с колонками «Отклонили и почему» и «Цена».</td><td>слайд 6</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">1.2</td><td>Сколько стоит доступность и кто платит?</td><td>Цена надёжности ≈ 36 млн ₽/год (13 % TCO); 99,99 % = +12 млн и не окупается. Владелец бюджета на слайде 8 не назван — проговорить: «владелец продукта „Каршеринг“».</td><td>слайд 8</td><td><span class="tag t-learn">наизусть</span></td></tr><tr><td class="n">1.3</td><td>Что будет, если упадёт самая нагруженная интеграция?</td><td>Слайд 4: телематика 2000 сообщ./с — буфер 24 ч, SMS-канал, владелец и план; Р6 — что отключаем/сохраняем.</td><td>слайд 4, Р6</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">1.4</td><td>Как поймёте, что переход пора остановить?</td><td>Р4: метрики и пороги остановки (успешность <99,9 % за 7 дней, расхождение сверки, >2 инцидента), парк <500 авто → Э3/Э4 откладываем.</td><td>Р4 (16)</td><td><span class="tag t-ok">в тексте</span></td></tr><tr><td class="n">1.5</td><td>Какой остаточный риск и кто владелец?</td><td>Слайд 10 — 7 рисков с владельцами; Р5 (17) — 4 угрозы с остаточным риском.</td><td>слайд 10, Р5</td><td><span class="tag t-ok">в тексте</span></td></tr></table><p><b>Итог слоя 2: 4 из 5 закрыто.</b> Вопрос 1.2 — число и расчёт есть, остаётся проговорить единоличного владельца бюджета надёжности.</p></div></details><details class="card"><summary><span class="arw">▶</span>Вопросы для самопроверки <span class="cnt">40 вопросов · 38 поддержано · 2 из docx</span></summary><div class="body"><p>Презентация — опора доклада; полные ответы — в docx. Оценено, насколько слайды поддерживают ответ.</p><table><tr><th>Блок</th><th>Состояние</th><th>Комментарий</th></tr><tr><td>А. Кейс и требования (1–6)</td><td><span class="tag t-ok">в тексте</span></td><td>цели, масштаб, доп. требование, БЦ — слайды 2–3</td></tr><tr><td>Б. Предметная область (7–12)</td><td><span class="tag t-ok">в тексте</span></td><td>поддомены, контексты, ACL — Р1 (13)</td></tr><tr><td>В. Стиль и компоненты (13–19)</td><td><span class="tag t-ok">в тексте</span></td><td>правило выделения, нагрузка, TCO, команды — 5, 7, 6</td></tr><tr><td>Г. Интеграции (20–24)</td><td><span class="tag t-ok">в тексте</span></td><td>холд/команда, идемпотентность, повторы — Р3 (15); «почему не поминутно» — из docx</td></tr><tr><td>Д. Надёжность (25–30)</td><td><span class="tag t-ok">в тексте</span></td><td>SLO/RTO/RPO — 8; деградация — Р6 (18); выкатка/откат — 9</td></tr><tr><td>Е. Безопасность и AI (31–35)</td><td><span class="tag t-ok">в тексте</span></td><td>угрозы/OWASP/контроль доступа — Р5 (17); AI — ADR-5 на 6</td></tr><tr><td>Ж. ADR, риски, переход (36–40)</td><td><span class="tag t-ok">в тексте</span></td><td>6 ADR (6), 7 рисков (10), этапы (Р4)</td></tr></table><p><b>Итог слоя 3: 38 из 40 поддержано.</b> Два вопроса (поминутная тарификация — почему не списываем поминутно; детальная идемпотентность списаний) полностью раскрыты в docx, на слайдах — кратко.</p></div></details><details class="card"><summary><span class="arw">▶</span>Вопросы из практических занятий <span class="cnt">6 занятий · 6 поддержано</span></summary><div class="body"><p>Методика практик (пересчитывать цифру, цена, путь отступления, вопросы вскрывающие компромисс) в v2 видна на всех занятиях.</p><table><tr><th>Занятие</th><th>Состояние</th><th>Где</th></tr><tr><td>П-1. Ревью ADR</td><td><span class="tag t-ok">в тексте</span></td><td>6 ADR с отклонёнными альтернативами и ценой — слайд 6</td></tr><tr><td>П-2. Event Storming + Conway</td><td><span class="tag t-ok">в тексте</span></td><td>контексты (Р1), команды потоковые (Р2)</td></tr><tr><td>П-3. Три сценария — три стиля</td><td><span class="tag t-ok">в тексте</span></td><td>правило выделения, NFR→архитектура (слайд 3)</td></tr><tr><td>П-4. Интеграционная схема</td><td><span class="tag t-ok">в тексте</span></td><td>сага (Р3), идемпотентность, «если недоступна» (4), каскад/таймауты — Р3+Р6</td></tr><tr><td>П-5. Красные флаги миграции</td><td><span class="tag t-ok">в тексте</span></td><td>этапы с сигналами и откатом — Р4</td></tr><tr><td>П-6. Инцидент и цена девяток</td><td><span class="tag t-ok">в тексте</span></td><td>цена девяток, расчёт 99,93 % — слайд 8; сигналы — Р6</td></tr></table><p><b>Итог слоя 4: 6 из 6 занятий поддержано.</b> Практика 4 (интеграционная схема) закрыта слайдами Р3 и Р6.</p></div></details>
+<details class="card"><summary><span class="arw">▶</span>Что делать — остаточные замечания <span class="cnt">правок нет · 2 проговорить на защите</span></summary><div class="body">
+<p>Все три правки прошлого ревью (Р5, Р6, заметки докладчика) в v2 уже внесены — проверено по слайдам и заметкам. Блокирующих правок нет. Два пункта достаточно проговорить устно:</p>
+<table><tr><th class="n">№</th><th>Что</th><th>Почему</th><th>Где</th></tr>
+<tr><td class="n">1</td><td>Назвать единоличного владельца бюджета надёжности</td><td>Число (≈ 36 млн ₽/год, 13 % TCO) и расчёт на слайде 8 есть; эксперт 1.2 спрашивает «кто платит».</td><td>слайд 8 (устно)</td></tr>
+<tr><td class="n">2</td><td>Держать в голове «почему не списываем поминутно» и детали идемпотентности списаний</td><td>На слайде Р3 — кратко; полный ответ — в docx (ADR-2).</td><td>Р3 / docx (устно)</td></tr>
+</table>
+<p><b>Дополнительно (не к презентации, а к докладу).</b> Заметки докладчика теперь корректны — можно вести доклад по ним. Слайды Р1–Р6 закрывают ожидаемые вопросы комиссии; держать их наготове. Презентация готова к защите: 30 мин доклада + 10 мин вопросов.</p>
+</div></details><p class="foot">Ревью презентации v2 (pptx, 18 слайдов) — «Каршеринг», Группа 6. Готовность 94,3 %, 0 правок, 2 пункта наизусть. Критерии: теория, вопросы экспертов, самопроверка, практики (без шаблона). Сформировано 13.12.2026.</p></div></body></html>
