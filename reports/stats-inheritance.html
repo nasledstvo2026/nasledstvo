@@ -26,6 +26,7 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 .stat .l{color:#9aa3b2;font-size:12.5px;margin-top:4px}
 .bars{display:flex;flex-direction:column;gap:9px}
 .row{display:grid;grid-template-columns:26px minmax(110px,190px) 1fr 74px;gap:10px;align-items:center}
+.row.src{grid-template-columns:minmax(110px,190px) 1fr 74px}
 .row.undef{margin-top:12px;padding-top:12px;border-top:1px dashed #2a2f3a;opacity:.85}
 .row .rk{color:#6b7484;font-size:12px;text-align:right}
 .row .nm{font-size:13.5px;color:#dfe4ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -52,7 +53,7 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 .badge.rev{color:#f2b13c;border-color:#5c4a1f}
 .section.meta ul{margin:0;padding-left:18px;color:#a9b2c0;font-size:13.5px}
 .section.meta li{margin:4px 0}
-@media(max-width:560px){.row{grid-template-columns:20px minmax(88px,130px) 1fr 60px;gap:7px}.hero h1{font-size:21px}}
+@media(max-width:560px){.row{grid-template-columns:20px minmax(88px,130px) 1fr 60px;gap:7px}.row.src{grid-template-columns:minmax(88px,130px) 1fr 60px}.hero h1{font-size:21px}}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 <div class="hero">
 <h1>Статистика жалоб: наследство в банках РФ</h1>
 <div class="sub">Накопительная база жалоб и споров о наследстве с банковской составляющей</div>
-<div class="date">Период базы: 2013-06-30 — 2026-12-08 · запуск 14.12.2026 08:20 МСК</div>
+<div class="date">Период базы: 2013-06-30 — 2026-12-08 · запуск 15.12.2026 08:21 МСК</div>
 </div>
 <div class="section"><h2>1. Общая статистика по всей базе</h2><div class="stats-row">
 <div class="stat"><div class="v hl">214</div><div class="l">Всего жалоб</div></div>
@@ -83,7 +84,7 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 <div class="row"><div class="rk">9</div><div class="nm">МТС Банк</div><div class="bar"><i style="width:6.1%"></i></div><div class="ct">3<span>1,4%</span></div></div>
 <div class="row"><div class="rk">10</div><div class="nm">РСХБ</div><div class="bar"><i style="width:6.1%"></i></div><div class="ct">3<span>1,4%</span></div></div>
 </div>
-<div class="note">Банк не определён в <b>74</b> жалобах (34,6%) — показаны отдельной строкой, в топ не входят. Ещё по 3 жалобы: Уралсиб.</div>
+<div class="note">Банк не определён в <b>74</b> жалобах (34,6%) — показан отдельной строкой, в топ не входит. Ещё: Уралсиб — 3, Банк Санкт-Петербург — 2, Почта Банк — 2, Яндекс Банк — 2, Банк России — 1, Дальневосточный Банк — 1, Райффайзенбанк — 1, Ренессанс Банк — 1, Русский Стандарт — 1.</div>
 <div class="row undef"><div class="rk">—</div><div class="nm">не определён</div><div class="bar"><i style="width:151.0%"></i></div><div class="ct">74<span>34,6%</span></div></div>
 </div>
 <div class="section"><h2>3. Динамика по месяцам <span class="n">вся база</span></h2><div class="months">
@@ -144,33 +145,32 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 <div class="note">Пиковый месяц: <b>2026-08</b> — 31 жалоб. Месяцы без записей в таблице не показаны.</div>
 </div>
 <div class="section"><h2>4. Источники</h2><div class="bars">
-<div class="row"><div class="nm">banki.ru</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">109<span>50,9%</span></div></div>
-<div class="row"><div class="nm">pravoved.ru</div><div class="bar"><i style="width:54.1%"></i></div><div class="ct">59<span>27,6%</span></div></div>
-<div class="row"><div class="nm">pikabu.ru</div><div class="bar"><i style="width:32.1%"></i></div><div class="ct">35<span>16,4%</span></div></div>
-<div class="row"><div class="nm">otzovik.com</div><div class="bar"><i style="width:2.8%"></i></div><div class="ct">3<span>1,4%</span></div></div>
-<div class="row"><div class="nm">2gis.ru</div><div class="bar"><i style="width:2%"></i></div><div class="ct">2<span>0,9%</span></div></div>
-<div class="row"><div class="nm">advgazeta.ru</div><div class="bar"><i style="width:2%"></i></div><div class="ct">2<span>0,9%</span></div></div>
-<div class="row"><div class="nm">argumenti.ru</div><div class="bar"><i style="width:2%"></i></div><div class="ct">1<span>0,5%</span></div></div>
-<div class="row"><div class="nm">findozor.net</div><div class="bar"><i style="width:2%"></i></div><div class="ct">1<span>0,5%</span></div></div>
-<div class="row"><div class="nm">kp.ru</div><div class="bar"><i style="width:2%"></i></div><div class="ct">1<span>0,5%</span></div></div>
-<div class="row"><div class="nm">kurskcity.ru</div><div class="bar"><i style="width:2%"></i></div><div class="ct">1<span>0,5%</span></div></div>
+<div class="row src"><div class="nm">banki.ru</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">109<span>50,9%</span></div></div>
+<div class="row src"><div class="nm">pravoved.ru</div><div class="bar"><i style="width:54.1%"></i></div><div class="ct">59<span>27,6%</span></div></div>
+<div class="row src"><div class="nm">pikabu.ru</div><div class="bar"><i style="width:32.1%"></i></div><div class="ct">35<span>16,4%</span></div></div>
+<div class="row src"><div class="nm">otzovik.com</div><div class="bar"><i style="width:2.8%"></i></div><div class="ct">3<span>1,4%</span></div></div>
+<div class="row src"><div class="nm">2gis.ru</div><div class="bar"><i style="width:1.8%"></i></div><div class="ct">2<span>0,9%</span></div></div>
+<div class="row src"><div class="nm">advgazeta.ru</div><div class="bar"><i style="width:1.8%"></i></div><div class="ct">2<span>0,9%</span></div></div>
+<div class="row src"><div class="nm">argumenti.ru</div><div class="bar"><i style="width:0.9%"></i></div><div class="ct">1<span>0,5%</span></div></div>
+<div class="row src"><div class="nm">findozor.net</div><div class="bar"><i style="width:0.9%"></i></div><div class="ct">1<span>0,5%</span></div></div>
+<div class="row src"><div class="nm">kp.ru</div><div class="bar"><i style="width:0.9%"></i></div><div class="ct">1<span>0,5%</span></div></div>
+<div class="row src"><div class="nm">kurskcity.ru</div><div class="bar"><i style="width:0.9%"></i></div><div class="ct">1<span>0,5%</span></div></div>
 </div></div>
-<div class="section win"><h2>5. За последние 7 дней <span class="n">2026-12-07 — 2026-12-14</span></h2>
+<div class="section win"><h2>5. За последние 7 дней <span class="n">2026-12-08 — 2026-12-15</span></h2>
 <div class="stats-row">
-<div class="stat"><div class="v hl">5</div><div class="l">Новых жалоб</div></div>
+<div class="stat"><div class="v hl">4</div><div class="l">Новых жалоб</div></div>
 <div class="stat"><div class="v ok">3</div><div class="l">verified</div></div>
-<div class="stat"><div class="v rev">2</div><div class="l">needs_review</div></div>
+<div class="stat"><div class="v rev">1</div><div class="l">needs_review</div></div>
 </div>
 <h3>По дням</h3><div class="bars">
-<div class="row"><div class="nm">2026-12-07</div><div class="bar"><i style="width:25.0%"></i></div><div class="ct">1</div></div>
-<div class="row"><div class="nm">2026-12-08</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">4</div></div>
+<div class="row src"><div class="nm">2026-12-08</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">4</div></div>
 </div>
 <h3>По банкам</h3><div class="bars">
-<div class="row"><div class="nm">не определён</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">5</div></div>
+<div class="row src"><div class="nm">не определён</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">4</div></div>
 </div>
 <h3>По источникам</h3><div class="bars">
-<div class="row"><div class="nm">pravoved.ru</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">3</div></div>
-<div class="row"><div class="nm">pikabu.ru</div><div class="bar"><i style="width:66.7%"></i></div><div class="ct">2</div></div>
+<div class="row src"><div class="nm">pikabu.ru</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">2</div></div>
+<div class="row src"><div class="nm">pravoved.ru</div><div class="bar"><i style="width:100.0%"></i></div><div class="ct">2</div></div>
 </div>
 <h3>Новые записи</h3><div class="entries">
 <div class="entry">
@@ -193,19 +193,14 @@ a.back{color:#9aa3b2;text-decoration:none;font-size:14px}
 <div class="t"><a href="https://pikabu.ru/story/nasledstvo_bez_zaveshchaniya_voprosyi_14590043" target="_blank" rel="noopener">Наследство без завещания. Вопросы</a></div>
 <div class="d">Пользователь задаёт вопросы о порядке оформления наследства без завещания; подробности в публикации не раскрыты.</div>
 </div>
-<div class="entry">
-<div class="meta"><span class="dt">2026-12-07</span><span class="sc">pravoved.ru</span><span class="badge rev">needs_review</span><span class="bk">банк: не определён</span></div>
-<div class="t"><a href="https://pravoved.ru/question/5084144/" target="_blank" rel="noopener">Можно ли подать заявление на наследство, если документы находятся у другого наследника?</a></div>
-<div class="d">Муж и его сестра — наследники первой очереди после смерти матери; сестра открыла наследственное дело и держит все документы (свидетельство о смерти, паспорт матери, выписку ЕГРН). Вопрос: можно ли подать заявление о принятии наследства тому же нотариусу, не обращаясь к сестре, если с даты смерти прошло 4 месяца.</div>
-</div>
 </div>
 </div>
 <div class="section meta"><h2>6. Meta</h2><ul>
-<li>Запуск: 14.12.2026, 08:20 МСК (cron stats-agent)</li>
+<li>Запуск: 15.12.2026 08:21 МСК (cron stats-agent)</li>
 <li>Модель: deepseek/deepseek-v4-flash</li>
 <li>Всего записей в базе: <b>214</b></li>
-<li>Агрегаты: katya-summary-7d.json (сгенерированы 2026-12-14T08:20:06+03:00)</li>
-<li>Синхронизация базы: katya_merge.py — идемпотентно, без новых записей (214 → 214)</li>
+<li>Агрегаты: katya-summary-7d.json (сгенерированы 15.12.2026 08:20)</li>
+<li>Синхронизация базы: katya_merge.py — новых записей нет (214 → 214)</li>
 </ul></div>
 </div>
 </body>
