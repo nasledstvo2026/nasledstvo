@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Статус-отчёт по проекту</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#07080e;overflow:hidden;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef1fa}
+  body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(closest-side,rgba(88,110,255,.30),transparent 70%),radial-gradient(closest-side,rgba(255,86,160,.18),transparent 70%),radial-gradient(closest-side,rgba(60,220,180,.16),transparent 70%);background-size:60% 60%,50% 50%,55% 55%;background-position:10% 20%,85% 15%,70% 90%;filter:blur(10px);animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+  body::after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 78%)}
+  .stage{position:relative;height:100%;perspective:1800px}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vh 7vw;opacity:0;transform:translateY(40px) rotateX(8deg) scale(.96);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .slide.active{opacity:1;transform:none;pointer-events:auto}
+  .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:#93a0ff;margin-bottom:1.2rem;opacity:0;animation:rise .8s ease forwards}
+  h1{font-size:clamp(2.2rem,6vw,5rem);line-height:1.02;letter-spacing:-.03em;text-align:center;font-weight:800;background:linear-gradient(120deg,#fff 20%,#9fb0ff 55%,#ff9ccf 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:clamp(1.6rem,3.6vw,3rem);line-height:1.06;letter-spacing:-.025em;margin-bottom:2.2rem;font-weight:750;text-align:center}
+  .sub{margin-top:1.4rem;color:#aab3cc;font-size:clamp(.95rem,1.5vw,1.25rem);text-align:center;max-width:46ch;line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;width:min(1100px,92vw)}
+  .card{position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:1.5rem 1.5rem 1.6rem;backdrop-filter:blur(14px);overflow:hidden;opacity:0;transform:translateY(26px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .slide.active .card:nth-child(1){animation-delay:.10s}.slide.active .card:nth-child(2){animation-delay:.20s}.slide.active .card:nth-child(3){animation-delay:.30s}.slide.active .card:nth-child(4){animation-delay:.40s}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(140,160,255,.22),transparent 55%);pointer-events:none}
+  .num{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .num .u{font-size:.5em;font-weight:600;color:#aab3cc;margin-left:.15em}
+  .lbl{margin-top:.7rem;color:#b9c2da;font-size:.95rem;line-height:1.4}
+  .badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem;border-radius:999px;font-size:.9rem;margin-top:.9rem}
+  .ok{background:rgba(60,220,160,.16);color:#7dffcf;border:1px solid rgba(60,220,160,.38)}
+  .warn{background:rgba(255,190,60,.14);color:#ffd482;border:1px solid rgba(255,190,60,.38)}
+  .bad{background:rgba(255,90,120,.14);color:#ff9bb0;border:1px solid rgba(255,90,120,.38)}
+  .bar{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:1.1rem}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6c7dff,#c084ff,#ff8fc7);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .slide.active .bar > i{width:var(--w,0%)}
+  .tracks{display:flex;flex-direction:column;gap:1rem;width:min(1000px,92vw)}
+  .track{opacity:0;transform:translateX(-28px);animation:slidein .75s cubic-bezier(.2,.8,.2,1) forwards}
+  .slide.active .track:nth-child(1){animation-delay:.12s}.slide.active .track:nth-child(2){animation-delay:.24s}.slide.active .track:nth-child(3){animation-delay:.36s}
+  .track .row{display:flex;justify-content:space-between;font-size:1rem;color:#cdd5ea;margin-bottom:.45rem}
+  .track .row b{color:#fff;font-weight:650}
+  .closed{color:#7dffcf}
+  .path{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:center;font-weight:600}
+  .step{padding:.55rem 1.15rem;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);opacity:0;animation:rise .7s ease forwards}
+  .slide.active .step:nth-child(1){animation-delay:.10s}.slide.active .step:nth-child(2){animation-delay:.28s}.slide.active .step:nth-child(3){animation-delay:.46s}.slide.active .step:nth-child(4){animation-delay:.64s}.slide.active .step:nth-child(5){animation-delay:.82s}
+  .arrow{color:#8b95ff;opacity:0;animation:rise .5s ease forwards}
+  .slide.active .arrow:nth-of-type(1){animation-delay:.20s}
+  .big{font-size:clamp(2.4rem,7vw,6rem);font-weight:850;letter-spacing:-.04em;line-height:1;text-align:center;background:linear-gradient(120deg,#fff,#9fb0ff 60%,#ff9ccf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes slidein{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+  .hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:22px;z-index:5}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:.35s;cursor:pointer}
+  .dot.on{width:26px;border-radius:99px;background:linear-gradient(90deg,#6c7dff,#ff8fc7)}
+  .nav{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:6}
+  .nav > i{display:block;height:100%;background:linear-gradient(90deg,#6c7dff,#ff8fc7);transition:width .5s ease}
+  .hint{position:fixed;right:20px;bottom:18px;font-size:.75rem;color:#6f7a95;z-index:5}
+  .tag{position:fixed;left:20px;top:18px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#6f7a95;z-index:5}
+  @media(max-width:640px){.slide{padding:4vh 5vw}h2{font-size:1.5rem;margin-bottom:1.4rem}.card{padding:1.1rem}.grid{gap:.8rem}}
+</style>
+</head>
+<body>
+<div class="nav"><i id="navfill"></i></div>
+<div class="tag">статус-отчёт · Q4</div>
+<div class="stage" id="stage">
+
+  <section class="slide active">
+    <div class="kicker" style="animation-delay:.05s">Еженедельный статус</div>
+    <h1>Статус-отчёт<br>по проекту</h1>
+    <p class="sub">Прогресс, риски и следующие шаги — на одной колоде. Листайте стрелками ← → или пробел.</p>
+    <p class="sub" style="margin-top:1.8rem;color:#6f7a95;font-size:.85rem">Неделя 51 · 2026</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Ключевые цифры</div>
+    <h2>Где мы сейчас</h2>
+    <div class="grid">
+      <div class="card"><div class="num">78<span class="u">%</span></div><div class="lbl">Готовность проекта</div><div class="bar"><i style="--w:78%"></i></div></div>
+      <div class="card"><div class="num">24<span class="u">/28</span></div><div class="lbl">Закрытых задач</div><div class="bar"><i style="--w:86%"></i></div></div>
+      <div class="card"><div class="num">4</div><div class="lbl">Открытых риска</div><div class="badge warn">2 — треб. внимания</div></div>
+      <div class="card"><div class="num">−3<span class="u">дн</span></div><div class="lbl">Отклонение от плана</div><div class="badge bad">сдвиг вехи 2</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Трекер</div>
+    <h2>Прогресс по потокам</h2>
+    <div class="tracks">
+      <div class="track"><div class="row"><span>Бэкенд · API</span><b>90%</b></div><div class="bar"><i style="--w:90%"></i></div></div>
+      <div class="track"><div class="row"><span>Фронтенд · UI</span><b>72%</b></div><div class="bar"><i style="--w:72%"></i></div></div>
+      <div class="track"><div class="row"><span>Интеграции · партнёры</span><b>45%</b></div><div class="bar"><i style="--w:45%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Риски и блокеры</div>
+    <h2>Что требует решения</h2>
+    <div class="grid" style="grid-template-columns:1fr;max-width:900px">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div><b style="font-size:1.05rem">Нет доступа к API партнёра</b><div class="lbl">Блокирует интеграции с 12.12</div></div><span class="badge bad">блокер · высокий</span></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div><b style="font-size:1.05rem">Не хватает QA-ресурса</b><div class="lbl">Влияет на сдачу вехи 2</div></div><span class="badge warn">риск · средний</span></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><div><b style="font-size:1.05rem">Редизайн согласован</b><div class="lbl">Риск снят 15.12</div></div><span class="badge ok">закрыт</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">План на неделю</div>
+    <h2>Следующие шаги</h2>
+    <div class="path">
+      <span class="step">Закрыть доступы</span><span class="arrow">→</span>
+      <span class="step">Догнать интеграции</span><span class="arrow">→</span>
+      <span class="step">Приёмка вехи 2</span><span class="arrow">→</span>
+      <span class="step">Демо заказчику</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Итог</div>
+    <div class="big">На плаву.<br>Держим курс.</div>
+    <p class="sub">Проект идёт с небольшим сдвигом — критичных угроз две, обе решаемы на этой неделе.</p>
+  </section>
+
+</div>
+<div class="hud" id="hud"></div>
+<div class="hint">← → / пробел · клик по точкам</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var hud=document.getElementById('hud');
+  var fill=document.getElementById('navfill');
+  var i=0;
+  slides.forEach(function(_,k){
+    var d=document.createElement('div');d.className='dot'+(k===0?' on':'');
+    d.onclick=function(){go(k)};
+    hud.appendChild(d);
+  });
+  var dots=[].slice.call(hud.children);
+  function go(n){
+    if(n<0||n>=slides.length||n===i)return;
+    slides[i].classList.remove('active');
+    dots[i].classList.remove('on');
+    i=n;
+    slides[i].classList.add('active');
+    dots[i].classList.add('on');
+    fill.style.width=((i+1)/slides.length*100)+'%';
+  }
+  fill.style.width=(1/slides.length*100)+'%';
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null;
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
