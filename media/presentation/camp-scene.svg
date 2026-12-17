@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset=".45" stop-color="#1b2550"/><stop offset=".75" stop-color="#5b3560"/><stop offset="1" stop-color="#b3543f"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%"><stop offset="0" stop-color="#ffd08a" stop-opacity=".9"/><stop offset=".5" stop-color="#ff8a3d" stop-opacity=".25"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a86c9" stop-opacity="0"/><stop offset="1" stop-color="#7a86c9" stop-opacity=".28"/></linearGradient>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <g fill="#fff"><circle cx="180" cy="70" r="1.2" opacity=".7"/><circle cx="420" cy="130" r="1" opacity=".55"/><circle cx="760" cy="60" r="1.4" opacity=".8"/><circle cx="1040" cy="150" r="1.1" opacity=".6"/><circle cx="1330" cy="80" r="1.3" opacity=".75"/><circle cx="1600" cy="170" r="1" opacity=".5"/><circle cx="1790" cy="90" r="1.2" opacity=".7"/></g>
+  <circle cx="1060" cy="620" r="300" fill="url(#glow)" opacity=".4"/>
+  <g style="animation:driftX 40s ease-in-out infinite alternate"><path d="M-100 640 L160 400 L320 520 L560 330 L800 540 L1010 400 L1240 560 L1480 360 L1720 520 L2020 380 L2020 760 L-100 760 Z" fill="#1a2242" opacity=".95"/></g>
+  <path d="M-100 700 L220 520 L420 640 L700 470 L940 660 L1180 540 L1420 680 L1680 500 L2020 640 L2020 800 L-100 800 Z" fill="#141a33"/>
+  <g style="animation:driftX 26s ease-in-out infinite alternate-reverse"><g fill="#0d1326"><path d="M-40 780 l30 -90 l30 90 z M20 780 l34 -110 l34 110 z M88 780 l28 -80 l28 80 z M144 780 l32 -100 l32 100 z M208 780 l26 -75 l26 75 z M260 780 l34 -105 l34 105 z"/><path d="M1500 790 l30 -90 l30 90 z M1556 790 l34 -110 l34 110 z M1624 790 l28 -80 l28 80 z M1680 790 l32 -100 l32 100 z M1744 790 l26 -75 l26 75 z M1796 790 l34 -105 l34 105 z"/></g></g>
+  <path d="M-100 760 L300 730 L700 760 L1100 720 L1500 750 L2020 720 L2020 1100 L-100 1100 Z" fill="#0b0f1c"/>
+  <ellipse cx="960" cy="770" rx="1100" ry="70" fill="url(#mist)" filter="url(#blur12)"/>
+  <ellipse cx="960" cy="790" rx="330" ry="150" fill="url(#glow)" filter="url(#blur12)" style="animation:fireGlow 3.2s ease-in-out infinite"/>
+  <g>
+    <path d="M760 720 L840 600 L920 720 Z" fill="#2a3050"/><path d="M840 600 L840 720 L920 720 Z" fill="#1b2038"/><path d="M848 720 L855 662 L862 720 Z" fill="#ffcf8a" opacity=".9"/>
+    <path d="M1080 720 L1160 602 L1240 720 Z" fill="#2a3050"/><path d="M1160 602 L1160 720 L1240 720 Z" fill="#1b2038"/><path d="M1168 720 L1175 664 L1182 720 Z" fill="#ffcf8a" opacity=".9"/>
+    <path d="M1280 716 L1340 640 L1400 716 Z" fill="#252b48"/><path d="M1344 716 L1350 672 L1356 716 Z" fill="#ffcf8a" opacity=".85"/>
+  </g>
+  <g transform="translate(960 742)"><path d="M-26 30 L26 30 L14 44 L-14 44 Z" fill="#2a1b14"/>
+    <g style="animation:fire 1.6s ease-in-out infinite;transform-origin:0 30px"><path d="M0 26 C-14 14 -12 -2 0 -18 C12 -2 14 14 0 26 Z" fill="#ff9a3d"/><path d="M0 22 C-8 14 -7 4 0 -8 C7 4 8 14 0 22 Z" fill="#ffd27a"/></g>
+  </g>
+  <g fill="#060912"><path d="M600 760 l0 -60 q0 -18 14 -18 q14 0 14 18 l0 60 z M606 742 l-14 14 l4 6 l10 -10 z"/><path d="M630 764 l0 -54 q0 -16 13 -16 q13 0 13 16 l0 54 z"/><path d="M1360 764 l0 -58 q0 -18 14 -18 q14 0 14 18 l0 58 z"/></g>
+  <g fill="#ffc46b"><circle cx="940" cy="740" r="2" opacity=".8" style="animation:ember 6s linear infinite"/><circle cx="985" cy="735" r="1.6" opacity=".7" style="animation:ember 8s linear infinite;animation-delay:-2s"/><circle cx="960" cy="738" r="1.8" opacity=".75" style="animation:ember 7s linear infinite;animation-delay:-4s"/></g>
+  <g><circle cx="960" cy="700" r="30" fill="#cfd6ee" opacity=".22" style="animation:smoke 7s ease-out infinite"/><circle cx="985" cy="690" r="26" fill="#cfd6ee" opacity=".18" style="animation:smoke 9s ease-out infinite;animation-delay:-3s"/></g>
+  <style>
+    @keyframes fire{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.18) scaleX(.92)}}
+    @keyframes fireGlow{0%,100%{opacity:.55}50%{opacity:.95}}
+    @keyframes driftX{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+    @keyframes ember{0%{transform:translate(0,0);opacity:.9}100%{transform:translate(18px,-140px);opacity:0}}
+    @keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:.25}100%{transform:translateY(-90px) scale(1.8);opacity:0}}
+  </style>
+</svg>
