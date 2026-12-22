@@ -11,7 +11,7 @@ LLM не используется.
 Запуск: python3 scripts/lena_collect.py
 """
 import html as _html
-import json, re, ssl, sys
+import json, re, ssl, sys, time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -59,10 +59,22 @@ def log(msg):
     print(msg, file=sys.stderr)
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=TIMEOUT, context=CTX) as r:
-        return r.read()
+def fetch(url, retries=3, backoff=2.0):
+    """Скачать с повтором: ria.ru периодически отдаёт пустой/битый ответ."""
+    last = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=TIMEOUT, context=CTX) as r:
+                data = r.read()
+            if data and len(data) > 200:
+                return data
+            last = "empty response (%d bytes)" % (len(data) if data else 0)
+        except Exception as e:
+            last = e
+        if attempt < retries - 1:
+            time.sleep(backoff * (attempt + 1))
+    raise RuntimeError("fetch failed after %d attempts: %s" % (retries, last))
 
 
 def fetch_text(url):
